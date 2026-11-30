@@ -6,25 +6,48 @@ Conventional commits are only worth having if they are actually followed. `commi
 
 Real run against one of this project's own repositories:
 
-```console
-$ commit-doctor --git
+```
+$ git log --format=%x00%b -n 40 | commit-doctor
 commit-doctor 0.1.0
-source  git log -n100
-commits 4 · 0 conventional (0%)
+source  (stdin)
+commits 40 · 40 conventional (100%)
 
-warning conventional (4)
-  b795d52d  README: real crawl output from nodejs.org
-            not a conventional commit: expected type(scope): description
-  ad9ea8db  Add repository metadata
-            not a conventional commit: expected type(scope): description
-  e555c364  Adopt the origin the seed redirects to; test it
-            not a conventional commit: expected type(scope): description
-  ... 1 more
+note    body-separator (30)
+  d70752c4  chore(deps): update actions/checkout action to v4 (#950)
+            the body should start with a blank line after the subject
+  017dcb68  chore(master): release 9.5.0 (#867)
+            the body should start with a blank line after the subject
+  6c75ed0b  fix(deps): update dependency conventional-changelog-conventi
+            the body should start with a blank line after the subject
+  ... 27 more
 
-Found 4 warnings.
+warning subject-length (10)
+  6c75ed0b  fix(deps): update dependency conventional-changelog-conventi
+            subject is 88 characters, the limit is 72
+  095e1ebc  test: updates .gitignore test to check against a default pac
+            subject is 108 characters, the limit is 72
+  2785023c  fix: Ensures provided `packageFiles` arguments are merged wi
+            subject is 134 characters, the limit is 72
+  ... 7 more
+
+note    past-tense (2)
+  843c5725  docs: Updated generate artifacts code snippet (#645)
+            "Updated" reads as past tense; the convention is imperative
+  fcc33cfa  docs(README): Changed incorrect reference to bumpFiles (repl
+            "Changed" reads as past tense; the convention is imperative
+
+note    body-width (1)
+  2785023c  fix: Ensures provided `packageFiles` arguments are merged wi
+            a body line is longer than 100 characters
+
+Found 10 warnings, 33 notes.
 ```
 
 Grouped by rule with counts, so a history of two hundred commits reads as a short list of habits to change.
+
+![commit-doctor checking 40 real commits from conventional-changelog/standard-version](docs/terminal.png)
+
+The screenshot is a real run over the last 40 commits of `conventional-changelog/standard-version`: every one is conventional, and it still finds body separators, over-long subjects and past-tense subjects.
 
 ## Install
 
