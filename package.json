@@ -1,0 +1,17 @@
+{
+  "name": "commit-doctor",
+  "version": "0.1.0",
+  "description": "Check a git log against the conventional commit rules: type, scope, subject length, imperative mood, WIP and fixup commits.",
+  "type": "module",
+  "bin": { "commit-doctor": "bin/commit-doctor.js" },
+  "main": "src/lint.js",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/parse.test.js test/lint.test.js test/cli.test.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["git", "commit", "conventional-commits", "lint", "changelog", "devtools"],
+  "license": "MIT",
+  "author": "Lumio",
+  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-commit-doctor.git" },
+  "bugs": { "url": "https://github.com/botyoiu852/lumio-commit-doctor/issues" },
+  "homepage": "https://github.com/botyoiu852/lumio-commit-doctor#readme"
+}
