@@ -1,9 +1,9 @@
 {
-  "name": "suture",
+  "name": "commitmend",
   "version": "0.1.0",
   "description": "Check a git log against the conventional commit rules: type, scope, subject length, imperative mood, WIP and fixup commits.",
   "type": "module",
-  "bin": { "suture": "bin/suture.js" },
+  "bin": { "commitmend": "bin/commitmend.js" },
   "main": "src/lint.js",
   "files": ["bin", "src", "README.md", "LICENSE"],
   "scripts": { "test": "node --test test/parse.test.js test/lint.test.js test/cli.test.js" },
@@ -11,7 +11,7 @@
   "keywords": ["git", "commit", "conventional-commits", "lint", "changelog", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-suture.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/lumio-suture/issues" },
-  "homepage": "https://github.com/lumiocraft/lumio-suture#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-commitmend.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-commitmend/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-commitmend#readme"
 }

@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/suture.js --git -n 5 || true
+      - run: node bin/commitmend.js --git -n 5 || true
