@@ -6,13 +6,13 @@ import { lint } from "../src/lint.js";
 import { LOG_FORMAT } from "../src/parse.js";
 import { renderReport } from "../src/report.js";
 
-const USAGE = `commit-doctor [file] [options]
+const USAGE = `suture [file] [options]
 
 Check commit messages against the conventional commit rules.
 
 Usage
-  git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | commit-doctor
-  commit-doctor --git [-n 50] [--scopes api,cli] [--max-subject 72]
+  git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | suture
+  suture --git [-n 50] [--scopes api,cli] [--max-subject 72]
 
 Options
   --git                  read the current repository's log instead of stdin
@@ -61,7 +61,7 @@ let options;
 try {
   options = parseArgs(process.argv.slice(2));
 } catch (error) {
-  process.stderr.write(`commit-doctor: ${error.message}\n\n${USAGE}`);
+  process.stderr.write(`suture: ${error.message}\n\n${USAGE}`);
   process.exit(2);
 }
 
@@ -74,7 +74,7 @@ if (options.version) {
   process.exit(0);
 }
 if (options.failOn && !["error", "warning", "note"].includes(options.failOn)) {
-  process.stderr.write("commit-doctor: --fail-on takes error, warning or note\n");
+  process.stderr.write("suture: --fail-on takes error, warning or note\n");
   process.exit(2);
 }
 
@@ -88,7 +88,7 @@ if (options.git) {
     });
     source = `git log -n${options.count}`;
   } catch (error) {
-    process.stderr.write(`commit-doctor: git log failed: ${error.message.split("\n")[0]}\n`);
+    process.stderr.write(`suture: git log failed: ${error.message.split("\n")[0]}\n`);
     process.exit(2);
   }
 } else if (options.file && options.file !== "-") {
@@ -96,7 +96,7 @@ if (options.git) {
     text = fs.readFileSync(options.file, "utf8");
     source = options.file;
   } catch (error) {
-    process.stderr.write(`commit-doctor: cannot read ${options.file}: ${error.message}\n`);
+    process.stderr.write(`suture: cannot read ${options.file}: ${error.message}\n`);
     process.exit(2);
   }
 } else {

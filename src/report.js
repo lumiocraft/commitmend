@@ -1,6 +1,6 @@
 export function renderReport(result, source) {
   const lines = [];
-  lines.push("commit-doctor 0.1.0");
+  lines.push("suture 0.1.0");
   lines.push(`source  ${source}`);
   const percent = result.commits ? Math.round((result.conventional / result.commits) * 100) : 0;
   lines.push(`commits ${result.commits} · ${result.conventional} conventional (${percent}%)`);

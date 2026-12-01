@@ -1,14 +1,14 @@
-# commit-doctor
+# suture
 
 Check a git history against the conventional commit rules, in one command: type, scope, subject length, imperative mood, body separator, WIP commits.
 
-Conventional commits are only worth having if they are actually followed. `commit-doctor` reads the log you already have and tells you how much of it parses, which rules are broken most often, and which commits to fix before the changelog gets generated from them.
+Conventional commits are only worth having if they are actually followed. `suture` reads the log you already have and tells you how much of it parses, which rules are broken most often, and which commits to fix before the changelog gets generated from them.
 
 Real run against one of this project's own repositories:
 
 ```
-$ git log --format=%x00%b -n 40 | commit-doctor
-commit-doctor 0.1.0
+$ git log --format=%x00%b -n 40 | suture
+suture 0.1.0
 source  (stdin)
 commits 40 · 40 conventional (100%)
 
@@ -45,20 +45,20 @@ Found 10 warnings, 33 notes.
 
 Grouped by rule with counts, so a history of two hundred commits reads as a short list of habits to change.
 
-![commit-doctor checking 40 real commits from conventional-changelog/standard-version](docs/terminal.png)
+![suture checking 40 real commits from conventional-changelog/standard-version](docs/terminal.png)
 
 The screenshot is a real run over the last 40 commits of `conventional-changelog/standard-version`: every one is conventional, and it still finds body separators, over-long subjects and past-tense subjects.
 
 ## Install
 
 ```console
-$ npm install --global commit-doctor
+$ npm install --global suture
 ```
 
 or without installing:
 
 ```console
-$ npx commit-doctor --git
+$ npx suture --git
 ```
 
 Node 18 or newer. No dependencies, nothing to configure.
@@ -66,7 +66,7 @@ Node 18 or newer. No dependencies, nothing to configure.
 ## Usage
 
 ```console
-commit-doctor [file] [--git] [-n 100] [--scopes api,cli] [--max-subject 72]
+suture [file] [--git] [-n 100] [--scopes api,cli] [--max-subject 72]
                      [--json] [--fail-on error|warning|note]
 ```
 
@@ -88,7 +88,7 @@ Exit codes: `0` clean or below the threshold, `1` findings at or above `--fail-o
 To check a history without a checkout:
 
 ```console
-$ git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | commit-doctor
+$ git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | suture
 ```
 
 ## Rules
@@ -112,7 +112,7 @@ $ git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | commit-doctor
 
 ```yaml
 - name: Check the last 20 commits
-  run: npx commit-doctor --git -n 20 --fail-on error
+  run: npx suture --git -n 20 --fail-on error
 ```
 
 `--fail-on error` blocks the two things that break a changelog (an empty description) without turning a legacy history red on day one. Raise it to `warning` once the history is clean.
