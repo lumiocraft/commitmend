@@ -22,7 +22,7 @@ export function parseLog(text) {
   return commits;
 }
 
-const CONVENTIONAL = /^(?<type>[a-z]+)(?:\((?<scope>[^)]+)\))?(?<breaking>!)?:\s(?<description>.+)$/;
+const CONVENTIONAL = /^(?<type>[a-z]+)(?:\((?<scope>[^)]+)\))?(?<breaking>!)?:(?:\s+(?<description>.*)|$)/;
 
 export function parseConventional(subject) {
   const match = CONVENTIONAL.exec(subject);
@@ -31,6 +31,6 @@ export function parseConventional(subject) {
     type: match.groups.type,
     scope: match.groups.scope || "",
     breaking: Boolean(match.groups.breaking),
-    description: match.groups.description,
+    description: match.groups.description || "",
   };
 }

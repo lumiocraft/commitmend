@@ -45,6 +45,20 @@ Found 10 warnings, 33 notes.
 
 Grouped by rule with counts, so a history of two hundred commits reads as a short list of habits to change.
 
+**1. The problem: a history with habits nobody agreed on** (a throwaway demo repo)
+
+![git log --oneline of ten mixed commits](docs/1-input.png)
+
+**2. Run it**
+
+![commitmend grouping the findings by rule](docs/2-run.png)
+
+**3. Use the result in CI** (`--fail-on error` exits 1 on the empty `feat:`, `--json` for scripts)
+
+![commitmend --fail-on error with exit code 1, and --json](docs/3-result.png)
+
+The screenshots are rendered from real runs. A run on a real project's history:
+
 ![commitmend checking 40 real commits from conventional-changelog/standard-version](docs/terminal.png)
 
 The screenshot is a real run over the last 40 commits of `conventional-changelog/standard-version`: every one is conventional, and it still finds body separators, over-long subjects and past-tense subjects.
@@ -52,13 +66,13 @@ The screenshot is a real run over the last 40 commits of `conventional-changelog
 ## Install
 
 ```console
-$ npm install --global commitmend
+$ npm install --global github:lumiocraft/commitmend
 ```
 
 or without installing:
 
 ```console
-$ npx commitmend --git
+$ npx github:lumiocraft/commitmend --git
 ```
 
 Node 18 or newer. No dependencies, nothing to configure.

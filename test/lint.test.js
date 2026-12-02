@@ -71,3 +71,10 @@ test("lint counts commits and the conventional share", () => {
   assert.equal(result.conventional, 1);
   assert.equal(result.counts.warning, 1);
 });
+
+test("a type with nothing after the colon is an empty-description error, not just non-conventional", () => {
+  assert.ok(rulesOf("feat:").includes("empty-description"));
+  assert.ok(!rulesOf("feat:").includes("conventional"));
+  assert.ok(rulesOf("fix(api)!:").includes("empty-description"));
+  assert.ok(rulesOf("wip").includes("conventional"));
+});
