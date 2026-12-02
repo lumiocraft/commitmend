@@ -7,7 +7,7 @@ Conventional commits are only worth having if they are actually followed. `commi
 Real run against one of this project's own repositories:
 
 ```
-$ git log --format=%x00%b -n 40 | commitmend
+$ git log -n 40 --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | commitmend
 commitmend 0.1.0
 source  (stdin)
 commits 40 · 40 conventional (100%)
