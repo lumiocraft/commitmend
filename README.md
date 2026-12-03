@@ -126,7 +126,7 @@ $ git log --format='%H%x00%s%x00%b%x00%an%x00%aI%x00' | commitmend
 
 ```yaml
 - name: Check the last 20 commits
-  run: npx commitmend --git -n 20 --fail-on error
+  run: npx github:lumiocraft/commitmend --git -n 20 --fail-on error
 ```
 
 `--fail-on error` blocks the two things that break a changelog (an empty description) without turning a legacy history red on day one. Raise it to `warning` once the history is clean.
