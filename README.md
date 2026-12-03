@@ -63,6 +63,22 @@ The screenshots are rendered from real runs. A run on a real project's history:
 
 The screenshot is a real run over the last 40 commits of `conventional-changelog/standard-version`: every one is conventional, and it still finds body separators, over-long subjects and past-tense subjects.
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install --global github:lumiocraft/commitmend
+   ```
+
+2. Run it inside a repository:
+
+   ```sh
+   commitmend
+   ```
+
+3. It reads the history you already have and reports how much of it follows the rules and which commits break them. No config, nothing to set up first.
+
 ## Install
 
 ```console
